@@ -1346,6 +1346,9 @@ MonoBehaviour:
   playerCardArea: {fileID: 1835621562}
   dealerCardArea: {fileID: 1387831140}
   cardPrefab: {fileID: 3576354649457941920, guid: 66191e6b01dbd734f95e1ad8b48b339f, type: 3}
+  cardBackSprite: {fileID: 21300000, guid: 14127f26d5f8b3f4482c0407bf17958d, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: 5a5ab60aedf8cbb4e90349c64fbabb18, type: 3}
+  tableSprite: {fileID: 21300000, guid: dbe83f7ae03d70c4daf2decc201348c7, type: 3}
   playerScoreText: {fileID: 34988812}
   dealerScoreText: {fileID: 496788358}
   infoText: {fileID: 1643076191}

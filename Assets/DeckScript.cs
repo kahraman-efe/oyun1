@@ -1,40 +1,42 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class Deck : MonoBehaviour
 {
-    // Kartların tutulduğu deste
+    // KartlarÄ±n tutulduÄŸu deste
     public List<Card> deck = new List<Card>();
 
-    // Unity Inspector'dan dolduracağımız liste (52 resim burada olmalı)
+    // Inspector'dan doldurulan liste (52 kart: Hearts, Spades, Clubs, Diamonds sÄ±rasÄ±yla, her biri A..K)
     public Sprite[] cardSprites;
+
+    public int Count => deck.Count;
 
     void Awake()
     {
-        CreateDeck();
-        Shuffle();
+        ResetDeck();
     }
+
+    // Desteyi 52 kartla yeniden oluÅŸturup karÄ±ÅŸtÄ±rÄ±r
     public void ResetDeck()
     {
-        deck.Clear();      // Listeyi sıfırla
-        CreateDeck();      // Yeniden oluştur
-        Shuffle();         // Karıştır
+        deck.Clear();
+        CreateDeck();
+        Shuffle();
     }
 
     void CreateDeck()
     {
-        // Önce listenin dolu olup olmadığını kontrol edelim
-        if (cardSprites.Length < 52)
+        if (cardSprites == null || cardSprites.Length < 52)
         {
-            Debug.LogError("HATA: Inspector'da 'Card Sprites' listesine 52 kart yüklenmemiş! Şu anki sayı: " + cardSprites.Length);
-            return; // Hata varsa oyunu durdurur, çökmesini engeller.
+            Debug.LogError("HATA: Inspector'da 'Card Sprites' listesine 52 kart yÃ¼klenmemiÅŸ! Åu anki sayÄ±: "
+                           + (cardSprites == null ? 0 : cardSprites.Length));
+            return;
         }
 
-        string[] suits = { "Hearts", "Spades", "Clubs", "Diamonds" }; // Sıralama önemli!
+        string[] suits = { "Hearts", "Spades", "Clubs", "Diamonds" }; // SÄ±ralama Ã¶nemli!
         string[] ranks = { "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" };
 
         int spriteIndex = 0;
-
         foreach (string suit in suits)
         {
             foreach (string rank in ranks)
@@ -46,34 +48,37 @@ public class Deck : MonoBehaviour
                 else if (rank == "J" || rank == "Q" || rank == "K") c.value = 10;
                 else c.value = int.Parse(rank);
 
-                // Kart resmini listeden alıp karta atıyoruz
                 c.sprite = cardSprites[spriteIndex];
-
                 spriteIndex++;
                 deck.Add(c);
             }
         }
-        Debug.Log("Deste oluşturuldu. Toplam kart: " + deck.Count);
     }
 
+    // Fisher-Yates karÄ±ÅŸtÄ±rma: her sÄ±ralamanÄ±n Ã§Ä±kma olasÄ±lÄ±ÄŸÄ± eÅŸittir
     public void Shuffle()
     {
-        for (int i = 0; i < deck.Count; i++)
+        for (int i = deck.Count - 1; i > 0; i--)
         {
-            int rand = Random.Range(0, deck.Count);
+            int rand = Random.Range(0, i + 1);
             Card temp = deck[i];
             deck[i] = deck[rand];
             deck[rand] = temp;
         }
     }
 
+    // Desteden en Ã¼stteki kartÄ± Ã§eker. Deste biterse otomatik yenilenir.
     public Card Draw()
     {
-        if (deck.Count == 0) return null;
+        if (deck.Count == 0)
+        {
+            Debug.Log("Deste bitti, yeniden karÄ±ÅŸtÄ±rÄ±lÄ±yor.");
+            ResetDeck();
+            if (deck.Count == 0) return null; // Sprite'lar eksikse
+        }
 
         Card c = deck[0];
         deck.RemoveAt(0);
         return c;
     }
-    
 }
