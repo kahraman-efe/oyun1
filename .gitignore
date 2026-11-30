@@ -1,0 +1,31 @@
+Library/
+Temp/
+Logs/
+Build/
+Builds/
+UserSettings/
+*.dylib
+*.so
+
+# Visual Studio / Rider tarafından üretilen dosyalar
+.vs/
+.idea/
+obj/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+
+# Unity tarafından üretilen diğer dosyalar
+MemoryCaptures/
+Recordings/
+*.pdb
+*.mdb
+*.apk
+*.aab
+crashlytics-build.properties
+
+# Eski yedek klasörleri (geçmiş artık git'te)
+Yedek_*/

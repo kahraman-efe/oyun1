@@ -1,0 +1,12 @@
+* text=auto
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.asset text=auto
+*.unity text=auto
+*.prefab text=auto
+*.meta text=auto
